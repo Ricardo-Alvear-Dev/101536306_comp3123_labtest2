@@ -3,17 +3,13 @@ import { defer, map, type Observable } from "rxjs";
 import type { WeatherResponse } from "../interfaces/weather.interface";
 
 const weatherApi = axios.create({
-  baseURL: import.meta.env.VITE_WEATHER_API_URL,
-  timeout: 10000,
-  params: {
-    appid: import.meta.env.VITE_WEATHER_API_KEY,
-    units: "metric",
-  },
+  baseURL: "/api",
+  timeout: 15000,
 });
 
 export const getWeather = (city: string): Observable<WeatherResponse> => {
   return defer(() =>
-    weatherApi.get<WeatherResponse>("", {
+    weatherApi.get<WeatherResponse>("/weather", {
       params: {
         q: city.trim(),
       },
